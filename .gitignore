@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Lokale bestanden (niet in de repository)
+coveragereport/
+TestResults/
+Inleveren/

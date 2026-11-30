@@ -127,3 +127,42 @@ DELETE) is getest:
 
 Registratie controleert dat de nieuwe gebruiker alleen de rol Gast krijgt; login controleert
 dat de API een Identity-cookie teruggeeft. Elke test heeft de blokken Arrange, Act en Assert.
+
+## 7. React-frontend (opdracht 5)
+
+De website staat in de map `frontend` (React + Vite, JavaScript) en gebruikt deze API.
+
+### Starten
+Gebruik twee terminals. SQL Server moet draaien (stap 1) en de user-secrets moeten zijn ingesteld (stap 2 en 4).
+
+```bash
+# Terminal 1 – API (in de hoofdmap)
+dotnet run                 # http://localhost:5145
+
+# Terminal 2 – React (in de map frontend)
+cd frontend
+npm install                # alleen de eerste keer
+npm run dev                # http://localhost:5173
+```
+
+Open daarna http://localhost:5173. Inloggen kan met de Editor en Admin uit stap 4, of met een eigen account via Registreren (rol Gast).
+
+### Hoe de lokale koppeling werkt
+- `frontend/vite.config.js` heeft een proxy: alles wat met `/api` begint, stuurt Vite door naar `http://localhost:5145`.
+- Voor de browser komen React en de API daardoor van hetzelfde adres (`localhost:5173`). De Identity-cookie wordt dus gewoon meegestuurd en er is geen CORS nodig.
+- Alle API-aanroepen lopen via `frontend/src/api/client.js` (`fetch` met `credentials: 'include'`). Componenten roepen alleen functies uit `api/projects.js`, `api/blogposts.js` en `api/auth.js` aan.
+- Na het laden of verversen vraagt React `GET /api/auth/me` op om te weten wie er is ingelogd en welke rol die heeft. Uitloggen gaat via `POST /api/auth/logout`.
+- Er staan geen wachtwoorden of sleutels in de frontendcode of in localStorage; de browser bewaart alleen de Identity-cookie.
+- De beheerknoppen zijn alleen zichtbaar voor Editor en Admin, maar de API controleert elke schrijfactie zelf (401 zonder login, 403 als Gast).
+
+### Productie-build
+```bash
+cd frontend
+npm run build
+```
+
+### Aandachtspunten vóór een deployment (cookie en CSRF)
+- Draaien frontend en API op verschillende domeinen, dan is CORS nodig met een vaste origin en `AllowCredentials`.
+- De Identity-cookie moet dan `SameSite=None` en `Secure` krijgen, en alles moet via HTTPS lopen.
+- Omdat de API cookie-authenticatie gebruikt, is CSRF een risico. Schrijfacties (POST, PUT, DELETE) moeten dan beschermd worden met antiforgery-tokens van ASP.NET Core.
+- `UseHttpsRedirection` en de cookie-instellingen moeten per omgeving worden nagelopen.
