@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { getBlogposts } from '../api/blogposts.js'
+import { getBlogposts, createBlogpost, updateBlogpost, deleteBlogpost } from '../api/blogposts.js'
+import { useAuth } from '../auth/AuthContext.jsx'
+import BlogpostForm from '../components/BlogpostForm.jsx'
 
 export default function BlogpostsPage() {
+  const { canEdit } = useAuth()
   const [blogposts, setBlogposts] = useState([])
   const [status, setStatus] = useState('loading') // loading | success | empty | error
   const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [editing, setEditing] = useState(null) // null = geen formulier, {} = nieuw, blogpost = wijzigen
 
   async function load(signal) {
     try {
@@ -14,7 +19,7 @@ export default function BlogpostsPage() {
       setStatus(data.length ? 'success' : 'empty')
     } catch (e) {
       if (e.name === 'AbortError') return
-      setError(e.message)
+      setError(`Blogposts konden niet worden geladen. Draait de API? (${e.message})`)
       setStatus('error')
     }
   }
@@ -25,17 +30,56 @@ export default function BlogpostsPage() {
     return () => controller.abort()
   }, [])
 
+  // POST (nieuw) of PUT (wijzigen), daarna de lijst opnieuw ophalen.
+  async function save(blogpost) {
+    setError(''); setMessage('')
+    try {
+      if (editing.id) await updateBlogpost(editing.id, blogpost)
+      else await createBlogpost(blogpost)
+      setMessage(editing.id ? 'Blogpost gewijzigd.' : 'Blogpost toegevoegd.')
+      setEditing(null)
+      await load()
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+
+  // DELETE na bevestiging.
+  async function remove(blogpost) {
+    if (!window.confirm(`Blogpost '${blogpost.titel}' verwijderen?`)) return
+    setError(''); setMessage('')
+    try {
+      await deleteBlogpost(blogpost.id)
+      setMessage('Blogpost verwijderd.')
+      await load()
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+
   return (
     <section>
       <h1>Blogposts</h1>
+      {message && <p role="status">{message}</p>}
+      {error && <p role="alert">{error}</p>}
+      {canEdit && !editing && <button type="button" onClick={() => setEditing({})}>Nieuwe blogpost</button>}
+      {editing && (
+        <BlogpostForm key={editing.id ?? 'nieuw'} blogpost={editing} onSave={save} onCancel={() => setEditing(null)} />
+      )}
       {status === 'loading' && <p role="status">Blogposts laden…</p>}
-      {status === 'error' && <p role="alert">Blogposts konden niet worden geladen. {error}</p>}
+      {status === 'error' && !error && <p role="alert">Blogposts konden niet worden geladen.</p>}
       {status === 'empty' && <p>Er zijn nog geen blogposts.</p>}
       {status === 'success' && (
         <ul>
           {blogposts.map(b => (
             <li key={b.id}>
               <Link to={`/blogposts/${b.id}`}>{b.titel}</Link> – {new Date(b.publicatiedatum).toLocaleDateString('nl-NL')}
+              {canEdit && (
+                <>
+                  {' '}<button type="button" onClick={() => setEditing(b)}>Wijzigen</button>
+                  {' '}<button type="button" onClick={() => remove(b)}>Verwijderen</button>
+                </>
+              )}
             </li>
           ))}
         </ul>

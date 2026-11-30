@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { getProjects } from '../api/projects.js'
+import { getProjects, createProject, updateProject, deleteProject } from '../api/projects.js'
+import { useAuth } from '../auth/AuthContext.jsx'
+import ProjectForm from '../components/ProjectForm.jsx'
 
 export default function ProjectsPage() {
+  const { canEdit } = useAuth()
   const [projects, setProjects] = useState([])
   const [status, setStatus] = useState('loading') // loading | success | empty | error
   const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [editing, setEditing] = useState(null) // null = geen formulier, {} = nieuw, project = wijzigen
 
   async function load(signal) {
     try {
@@ -14,7 +19,7 @@ export default function ProjectsPage() {
       setStatus(data.length ? 'success' : 'empty')
     } catch (e) {
       if (e.name === 'AbortError') return
-      setError(e.message)
+      setError(`Projecten konden niet worden geladen. Draait de API? (${e.message})`)
       setStatus('error')
     }
   }
@@ -25,17 +30,56 @@ export default function ProjectsPage() {
     return () => controller.abort()
   }, [])
 
+  // POST (nieuw) of PUT (wijzigen), daarna de lijst opnieuw ophalen.
+  async function save(project) {
+    setError(''); setMessage('')
+    try {
+      if (editing.id) await updateProject(editing.id, project)
+      else await createProject(project)
+      setMessage(editing.id ? 'Project gewijzigd.' : 'Project toegevoegd.')
+      setEditing(null)
+      await load()
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+
+  // DELETE na bevestiging.
+  async function remove(project) {
+    if (!window.confirm(`Project '${project.titel}' verwijderen?`)) return
+    setError(''); setMessage('')
+    try {
+      await deleteProject(project.id)
+      setMessage('Project verwijderd.')
+      await load()
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+
   return (
     <section>
       <h1>Projecten</h1>
+      {message && <p role="status">{message}</p>}
+      {error && <p role="alert">{error}</p>}
+      {canEdit && !editing && <button type="button" onClick={() => setEditing({})}>Nieuw project</button>}
+      {editing && (
+        <ProjectForm key={editing.id ?? 'nieuw'} project={editing} onSave={save} onCancel={() => setEditing(null)} />
+      )}
       {status === 'loading' && <p role="status">Projecten laden…</p>}
-      {status === 'error' && <p role="alert">Projecten konden niet worden geladen. {error}</p>}
+      {status === 'error' && !error && <p role="alert">Projecten konden niet worden geladen.</p>}
       {status === 'empty' && <p>Er zijn nog geen projecten.</p>}
       {status === 'success' && (
         <ul>
           {projects.map(p => (
             <li key={p.id}>
               <Link to={`/projects/${p.id}`}>{p.titel}</Link> – {p.categorie}
+              {canEdit && (
+                <>
+                  {' '}<button type="button" onClick={() => setEditing(p)}>Wijzigen</button>
+                  {' '}<button type="button" onClick={() => remove(p)}>Verwijderen</button>
+                </>
+              )}
             </li>
           ))}
         </ul>
