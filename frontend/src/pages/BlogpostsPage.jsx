@@ -67,7 +67,6 @@ export default function BlogpostsPage() {
         <BlogpostForm key={editing.id ?? 'nieuw'} blogpost={editing} onSave={save} onCancel={() => setEditing(null)} />
       )}
       {status === 'loading' && <p role="status">Blogposts laden…</p>}
-      {status === 'error' && !error && <p role="alert">Blogposts konden niet worden geladen.</p>}
       {status === 'empty' && <p>Er zijn nog geen blogposts.</p>}
       {status === 'success' && (
         <ul>

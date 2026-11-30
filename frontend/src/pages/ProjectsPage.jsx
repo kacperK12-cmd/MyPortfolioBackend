@@ -67,7 +67,6 @@ export default function ProjectsPage() {
         <ProjectForm key={editing.id ?? 'nieuw'} project={editing} onSave={save} onCancel={() => setEditing(null)} />
       )}
       {status === 'loading' && <p role="status">Projecten laden…</p>}
-      {status === 'error' && !error && <p role="alert">Projecten konden niet worden geladen.</p>}
       {status === 'empty' && <p>Er zijn nog geen projecten.</p>}
       {status === 'success' && (
         <ul>
