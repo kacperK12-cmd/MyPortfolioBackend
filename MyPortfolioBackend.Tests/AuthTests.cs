@@ -112,4 +112,19 @@ public class AuthTests : IClassFixture<TestFactory>
         // Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Logout_NaLogin_Geeft204EnDaarnaIsMe401()
+    {
+        // Arrange
+        var client = await _factory.LoginAlsAsync("editor@test.nl");
+
+        // Act
+        var response = await client.PostAsync("/api/auth/logout", null);
+        var me = await client.GetAsync("/api/auth/me");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+    }
 }

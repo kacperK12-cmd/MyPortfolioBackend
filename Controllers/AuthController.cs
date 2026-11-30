@@ -61,6 +61,14 @@ public class AuthController : ControllerBase
         return Ok();
     }
 
+    // Uitloggen: Identity verwijdert de authenticatiecookie.
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await _signInManager.SignOutAsync();
+        return NoContent();
+    }
+
     // Laat zien wie er is ingelogd en met welke rollen (handig voor de latere React-app).
     [HttpGet("me")]
     [Authorize]
