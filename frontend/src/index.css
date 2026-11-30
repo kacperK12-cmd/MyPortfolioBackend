@@ -1,111 +1,184 @@
+/* Opmaak van de portfolio. Alleen CSS, geen extra bibliotheken. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --papier: #f6f7f9;
+  --wit: #ffffff;
+  --inkt: #172033;
+  --grijs: #5a6478;
+  --lijn: #dce0e7;
+  --kobalt: #2547c9;
+  --kobalt-zacht: #e8edfc;
+  --rood: #b3261e;
+  --rood-zacht: #fbeceb;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --serif: Charter, 'Iowan Old Style', 'Sitka Text', Georgia, serif;
+  --sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color-scheme: light;
+  font: 17px/1.55 var(--sans);
+  color: var(--inkt);
+  background: var(--papier);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+* { box-sizing: border-box; }
+body { margin: 0; }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* Kop met naam, menu en aanmeldstatus */
+.kop {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 1.1rem max(1.5rem, calc((100% - 46rem) / 2 + 1.5rem));
+  background: var(--wit);
+  border-top: 4px solid var(--kobalt);
+  border-bottom: 1px solid var(--lijn);
 }
+.kop .merk {
+  font: 600 1.35rem/1 var(--serif);
+  color: var(--inkt);
+  text-decoration: none;
+}
+.kop nav, .account { display: flex; align-items: center; gap: 1.25rem; }
+.account { margin-left: auto; color: var(--grijs); font-size: 0.9rem; }
+.kop a { color: var(--grijs); text-decoration: none; }
+.kop a:hover { color: var(--inkt); }
+.kop nav a.active { color: var(--inkt); box-shadow: inset 0 -2px var(--kobalt); }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+/* Inhoud */
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 0 0 1.5rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 0 0 1rem; }
+p { margin: 0 0 1rem; max-width: 65ch; }
+a { color: var(--kobalt); }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* Introductie op de startpagina: de naam als groot typografisch element */
+.intro { padding: 1rem 0 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--lijn); }
+.intro h1 {
+  font-size: clamp(3.25rem, 12vw, 6.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.75rem;
+  animation: opkomen 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+.intro p { font-size: 1.2rem; line-height: 1.5; color: var(--grijs); max-width: 34rem; margin: 0; }
+.intro + section h1 { font-size: 1.75rem; margin-bottom: 1rem; }
+@keyframes opkomen {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
 }
-p {
-  margin: 0;
-}
+@media (prefers-reduced-motion: reduce) { .intro h1 { animation: none; } }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Lijsten met projecten en blogposts */
+.lijst { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--lijn); }
+.lijst li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--lijn);
 }
+.lijst li > a {
+  font: 600 1.3rem/1.3 var(--serif);
+  color: var(--inkt);
+  text-decoration: none;
+}
+.lijst li > a:hover { color: var(--kobalt); text-decoration: underline; text-underline-offset: 4px; }
+.meta { color: var(--grijs); font-size: 0.95rem; }
+.samenvatting {
+  flex-basis: 100%;
+  order: 3;
+  margin: 0.15rem 0 0;
+  color: var(--grijs);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.acties { margin-left: auto; display: flex; gap: 0.5rem; }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Detailpagina */
+article dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--lijn); }
+article dt { color: var(--grijs); }
+article dd { margin: 0; overflow-wrap: anywhere; }
+article time { color: var(--grijs); }
+
+/* Detailpagina's: grote titel, inleiding, GitHub-knop en leesbare tekst */
+.detail h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; margin: 1.5rem 0 1.25rem; }
+.detail .lead { font-size: 1.25rem; line-height: 1.5; color: var(--grijs); margin-bottom: 1.75rem; }
+.detail .datum { color: var(--grijs); margin: 1.5rem 0 0; }
+.detail .datum + h1 { margin-top: 0.5rem; }
+.leestekst {
+  font: 1.15rem/1.75 var(--serif);
+  max-width: 62ch;
+  white-space: pre-line;
+  margin-top: 2rem;
+}
+a.knop {
+  display: inline-block;
+  font: 500 0.95rem/1 var(--sans);
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  background: var(--inkt);
+  color: var(--wit);
+  text-decoration: none;
+}
+a.knop:hover { background: var(--kobalt); }
+
+/* Knoppen */
+button {
+  font: 500 0.9rem/1 var(--sans);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--lijn);
+  background: var(--wit);
+  color: var(--inkt);
+  cursor: pointer;
+}
+button:hover { border-color: var(--grijs); }
+button[type='submit'] { background: var(--kobalt); border-color: var(--kobalt); color: var(--wit); }
+button[type='submit']:hover { background: #1c3aa8; }
+button.gevaar { color: var(--rood); }
+button.gevaar:hover { border-color: var(--rood); background: var(--rood-zacht); }
+section > button { margin-bottom: 0.5rem; }
+
+/* Formulieren */
+form {
+  background: var(--wit);
+  border: 1px solid var(--lijn);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 0 0 1.5rem;
+  max-width: 32rem;
+}
+form br { display: none; }
+form label { display: block; font-weight: 500; margin-bottom: 0.3rem; }
+form small { display: block; color: var(--grijs); margin-top: 0.35rem; }
+input, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--lijn);
+  border-radius: 6px;
+  background: var(--wit);
+  color: var(--inkt);
+}
+textarea { min-height: 6rem; resize: vertical; }
+form button + button { margin-left: 0.5rem; }
+
+/* Meldingen */
+[role='status'], [role='alert'] { padding: 0.75rem 1rem; border-radius: 6px; border-left: 4px solid; }
+[role='status'] { background: var(--kobalt-zacht); border-color: var(--kobalt); }
+[role='alert'] { background: var(--rood-zacht); border-color: var(--rood); color: var(--rood); }
+.kop [role], .account span { padding: 0; border: 0; background: none; }
+
+/* Zichtbare focus voor toetsenbordgebruikers */
+:focus-visible { outline: 3px solid var(--kobalt); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: var(--kobalt); }
+
+@media (max-width: 600px) {
+  .account { margin-left: 0; width: 100%; }
+  .acties { margin-left: 0; width: 100%; }
 }

@@ -23,7 +23,7 @@ export default function ProjectDetailPage() {
   }, [id])
 
   return (
-    <article>
+    <article className="detail">
       <p><Link to="/projects">← Terug naar projecten</Link></p>
       {status === 'loading' && <p role="status">Project laden…</p>}
       {status === 'notfound' && <p role="alert">Project {id} bestaat niet.</p>}
@@ -31,11 +31,11 @@ export default function ProjectDetailPage() {
       {status === 'success' && (
         <>
           <h1>{project.titel}</h1>
-          <p>{project.beschrijving}</p>
+          <p className="lead">{project.beschrijving}</p>
+          {project.gitHubUrl && <a className="knop" href={project.gitHubUrl}>Bekijk op GitHub</a>}
           <dl>
             <dt>Categorie</dt><dd>{project.categorie}</dd>
             <dt>Datum</dt><dd>{new Date(project.datum).toLocaleDateString('nl-NL')}</dd>
-            <dt>GitHub</dt><dd><a href={project.gitHubUrl}>{project.gitHubUrl}</a></dd>
           </dl>
         </>
       )}

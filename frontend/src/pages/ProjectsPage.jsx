@@ -69,15 +69,17 @@ export default function ProjectsPage() {
       {status === 'loading' && <p role="status">Projecten laden…</p>}
       {status === 'empty' && <p>Er zijn nog geen projecten.</p>}
       {status === 'success' && (
-        <ul>
+        <ul className="lijst">
           {projects.map(p => (
             <li key={p.id}>
-              <Link to={`/projects/${p.id}`}>{p.titel}</Link> – {p.categorie}
+              <Link to={`/projects/${p.id}`}>{p.titel}</Link>
+              <span className="meta">{p.categorie}</span>
+              {p.beschrijving && <p className="samenvatting">{p.beschrijving}</p>}
               {canEdit && (
-                <>
-                  {' '}<button type="button" onClick={() => setEditing(p)}>Wijzigen</button>
-                  {' '}<button type="button" onClick={() => remove(p)}>Verwijderen</button>
-                </>
+                <span className="acties">
+                  <button type="button" onClick={() => setEditing(p)}>Wijzigen</button>
+                  <button type="button" className="gevaar" onClick={() => remove(p)}>Verwijderen</button>
+                </span>
               )}
             </li>
           ))}

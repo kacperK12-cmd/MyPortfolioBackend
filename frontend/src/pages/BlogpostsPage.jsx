@@ -69,15 +69,17 @@ export default function BlogpostsPage() {
       {status === 'loading' && <p role="status">Blogposts laden…</p>}
       {status === 'empty' && <p>Er zijn nog geen blogposts.</p>}
       {status === 'success' && (
-        <ul>
+        <ul className="lijst">
           {blogposts.map(b => (
             <li key={b.id}>
-              <Link to={`/blogposts/${b.id}`}>{b.titel}</Link> – {new Date(b.publicatiedatum).toLocaleDateString('nl-NL')}
+              <Link to={`/blogposts/${b.id}`}>{b.titel}</Link>
+              <span className="meta">{new Date(b.publicatiedatum).toLocaleDateString('nl-NL')}</span>
+              {b.inhoud && <p className="samenvatting">{b.inhoud}</p>}
               {canEdit && (
-                <>
-                  {' '}<button type="button" onClick={() => setEditing(b)}>Wijzigen</button>
-                  {' '}<button type="button" onClick={() => remove(b)}>Verwijderen</button>
-                </>
+                <span className="acties">
+                  <button type="button" onClick={() => setEditing(b)}>Wijzigen</button>
+                  <button type="button" className="gevaar" onClick={() => remove(b)}>Verwijderen</button>
+                </span>
               )}
             </li>
           ))}

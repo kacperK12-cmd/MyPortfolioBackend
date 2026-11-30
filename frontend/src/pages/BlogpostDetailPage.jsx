@@ -23,16 +23,16 @@ export default function BlogpostDetailPage() {
   }, [id])
 
   return (
-    <article>
+    <article className="detail">
       <p><Link to="/blogposts">← Terug naar blogposts</Link></p>
       {status === 'loading' && <p role="status">Blogpost laden…</p>}
       {status === 'notfound' && <p role="alert">Blogpost {id} bestaat niet.</p>}
       {status === 'error' && <p role="alert">Blogpost kon niet worden geladen. {error}</p>}
       {status === 'success' && (
         <>
+          <p className="datum"><time dateTime={blogpost.publicatiedatum}>{new Date(blogpost.publicatiedatum).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
           <h1>{blogpost.titel}</h1>
-          <p><time dateTime={blogpost.publicatiedatum}>{new Date(blogpost.publicatiedatum).toLocaleDateString('nl-NL')}</time></p>
-          <p>{blogpost.inhoud}</p>
+          <p className="leestekst">{blogpost.inhoud}</p>
         </>
       )}
     </article>

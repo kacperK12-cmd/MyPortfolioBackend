@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes } from 'react-router'
+import { Link, NavLink, Route, Routes } from 'react-router'
 import { useAuth } from './auth/AuthContext.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx'
@@ -7,32 +7,38 @@ import BlogpostDetailPage from './pages/BlogpostDetailPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import Intro from './components/Intro.jsx'
 
 export default function App() {
   const { user, laden, logout } = useAuth()
 
   return (
     <>
-      <header>
+      <header className="kop">
+        <Link to="/" className="merk">Kacper Krysinski</Link>
         <nav aria-label="Hoofdmenu">
-          <NavLink to="/projects">Projecten</NavLink> | <NavLink to="/blogposts">Blogposts</NavLink> |{' '}
+          <NavLink to="/projects">Projecten</NavLink>
+          <NavLink to="/blogposts">Blogposts</NavLink>
+        </nav>
+        <div className="account">
           {laden ? (
             <span>Aanmeldstatus laden…</span>
           ) : user ? (
             <>
-              <span>Ingelogd als {user.email} ({user.rollen.join(', ')})</span>{' '}
+              <span>Ingelogd als {user.email} ({user.rollen.join(', ')})</span>
               <button type="button" onClick={logout}>Uitloggen</button>
             </>
           ) : (
             <>
-              <NavLink to="/login">Inloggen</NavLink> | <NavLink to="/register">Registreren</NavLink>
+              <NavLink to="/login">Inloggen</NavLink>
+              <NavLink to="/register">Registreren</NavLink>
             </>
           )}
-        </nav>
+        </div>
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<ProjectsPage />} />
+          <Route path="/" element={<><Intro /><ProjectsPage /></>} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:id" element={<ProjectDetailPage />} />
           <Route path="/blogposts" element={<BlogpostsPage />} />
