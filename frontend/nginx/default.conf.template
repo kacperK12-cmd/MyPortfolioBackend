@@ -1,0 +1,14 @@
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+
+    # Verzoeken naar /api gaan naar de backend. API_URL komt uit de omgeving.
+    location /api/ {
+        proxy_pass ${API_URL};
+    }
+
+    # React Router: een detailpagina direct openen of verversen geeft index.html.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
