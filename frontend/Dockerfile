@@ -10,6 +10,6 @@ RUN npm run build
 # Fase 2: Nginx levert de gebouwde bestanden en stuurt /api door naar de API.
 FROM nginxinc/nginx-unprivileged:stable-alpine
 ENV API_URL=http://api:8080
-COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
