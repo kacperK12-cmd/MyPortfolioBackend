@@ -1,0 +1,29 @@
+# Workflow voor opdracht 6, opgebouwd zoals in les 11/12.
+# Nu: job verify (backendtests + React-build).
+# Later: publish (images naar de registry) en deploy (Azure bijwerken), met needs: verify.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test MyPortfolioBackend.slnx -c Release
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: React-build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
