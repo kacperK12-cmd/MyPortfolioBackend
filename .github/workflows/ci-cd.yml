@@ -1,6 +1,7 @@
 # Workflow voor opdracht 6, opgebouwd zoals in les 11/12.
-# Nu: job verify (backendtests + React-build).
-# Later: publish (images naar de registry) en deploy (Azure bijwerken), met needs: verify.
+# verify: backendtests + React-build (bij elke push en pull request).
+# publish: twee images bouwen en naar Azure Container Registry sturen (alleen vanaf main, na verify).
+# Later: deploy (migraties + Azure bijwerken), met needs: publish.
 name: CI/CD
 
 on:
@@ -8,6 +9,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
+env:
+  RESOURCE_GROUP: rg-portfolio
+  ACR_NAME: acrportfoliokacper
+  ACR_LOGIN_SERVER: acrportfoliokacper.azurecr.io
 
 jobs:
   verify:
@@ -27,3 +33,28 @@ jobs:
         run: |
           npm ci
           npm run build
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # nodig voor inloggen bij Azure zonder wachtwoord (OIDC)
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Inloggen bij de registry
+        run: az acr login -n "$ACR_NAME"
+      - name: API-image bouwen en pushen
+        run: |
+          docker build -t "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA" .
+          docker push "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA"
+      - name: Frontend-image bouwen en pushen
+        run: |
+          docker build -t "$ACR_LOGIN_SERVER/portfolio-web:$GITHUB_SHA" frontend
+          docker push "$ACR_LOGIN_SERVER/portfolio-web:$GITHUB_SHA"

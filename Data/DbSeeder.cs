@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Identity;
 
 namespace MyPortfolioBackend.Data;
 
-// Maakt lokaal de rollen en een Editor- en Admin-gebruiker aan.
-// E-mail en wachtwoord komen uit user-secrets, dus er staan geen wachtwoorden in de repository.
+// Maakt de rollen en een Editor- en Admin-gebruiker aan (lokaal en op Azure).
+// E-mail en wachtwoord komen uit user-secrets/.env of Azure-secrets, dus er staan geen wachtwoorden in de repository.
 public static class DbSeeder
 {
     public static async Task SeedAsync(IServiceProvider services, IConfiguration config)

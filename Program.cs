@@ -42,11 +42,15 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    // Rollen en Editor/Admin-gebruikers aanmaken.
+    // Lokaal komen e-mail en wachtwoord uit user-secrets of .env, op Azure uit de secrets van de Container App.
+    await DbSeeder.SeedAsync(app.Services, app.Configuration);
+}
+
 if (app.Environment.IsDevelopment())
 {
-    // Lokaal: rollen en Editor/Admin-gebruikers uit user-secrets aanmaken.
-    await DbSeeder.SeedAsync(app.Services, app.Configuration);
-
     app.UseSwagger();
     app.UseSwaggerUI();
 }
