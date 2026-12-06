@@ -76,6 +76,7 @@ jobs:
       - name: Migratiebundle maken
         run: |
           dotnet tool install --global dotnet-ef --version 10.0.12
+          dotnet restore MyPortfolioBackend.csproj
           dotnet ef migrations bundle --project MyPortfolioBackend.csproj --context ApplicationDbContext \
             --self-contained --target-runtime linux-x64 --output out/efbundle
       - uses: azure/login@v3
