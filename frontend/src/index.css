@@ -182,3 +182,6 @@ input:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: v
   .account { margin-left: 0; width: 100%; }
   .acties { margin-left: 0; width: 100%; }
 }
+
+/* Footer onderaan elke pagina */
+.voet { max-width: 46rem; margin: 0 auto 2rem; padding: 1.5rem 1.5rem 0; border-top: 1px solid #e2e5ea; }

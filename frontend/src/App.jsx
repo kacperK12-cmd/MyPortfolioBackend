@@ -48,6 +48,9 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <footer className="voet">
+        <p className="meta">Live op Azure, automatisch gepubliceerd met GitHub Actions.</p>
+      </footer>
     </>
   )
 }

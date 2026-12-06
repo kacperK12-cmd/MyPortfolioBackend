@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Mvc.Testing.Handlers;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -60,6 +61,15 @@ public class TestFactory : WebApplicationFactory<Program>
         return new ApplicationDbContext(options);
     }
 
+    // Client die cookies bewaart en bij elke schrijfactie eerst een CSRF-token ophaalt,
+    // net als de React-frontend. Zo blijven de bestaande tests werken met de CSRF-controle aan.
+    public new HttpClient CreateClient() =>
+        CreateDefaultClient(new CsrfHandler(), new CookieContainerHandler());
+
+    // Client zonder CSRF-token, om te testen dat de API zo'n verzoek weigert.
+    public HttpClient CreateClientZonderCsrf() =>
+        CreateDefaultClient(new CookieContainerHandler());
+
     // Client die is ingelogd als de gegeven gebruiker (cookie wordt bewaard).
     public async Task<HttpClient> LoginAlsAsync(string email)
     {
@@ -77,4 +87,24 @@ public class TestFactory : WebApplicationFactory<Program>
         await client.PostAsJsonAsync("/api/auth/login", new AccountDto { Email = email, Password = Wachtwoord });
         return client;
     }
+}
+
+// Haalt voor POST, PUT en DELETE eerst een token op bij /api/security/csrf
+// en zet dat in de header X-CSRF-TOKEN.
+public class CsrfHandler : DelegatingHandler
+{
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        if (request.Method != HttpMethod.Get && request.Method != HttpMethod.Head)
+        {
+            var tokenRequest = new HttpRequestMessage(HttpMethod.Get, new Uri(request.RequestUri!, "/api/security/csrf"));
+            var tokenResponse = await base.SendAsync(tokenRequest, cancellationToken);
+            var csrf = await tokenResponse.Content.ReadFromJsonAsync<CsrfToken>(cancellationToken);
+            request.Headers.Add("X-CSRF-TOKEN", csrf!.Token);
+        }
+
+        return await base.SendAsync(request, cancellationToken);
+    }
+
+    private record CsrfToken(string Token);
 }

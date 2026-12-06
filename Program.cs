@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyPortfolioBackend.Authorization;
 using MyPortfolioBackend.Data;
@@ -17,6 +19,14 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
+    // HttpOnly: JavaScript kan de inlogcookie niet uitlezen.
+    // Secure: op Azure (Production) gaat de cookie alleen over HTTPS mee. Lokaal draait alles op http.
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = builder.Environment.IsProduction()
+        ? CookieSecurePolicy.Always
+        : CookieSecurePolicy.SameAsRequest;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+
     options.Events.OnRedirectToLogin = context =>
     {
         context.Response.StatusCode = 401;
@@ -36,7 +46,24 @@ builder.Services.AddAuthorizationBuilder()
 builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<BlogpostService>();
 
-builder.Services.AddControllers();
+// CSRF-bescherming: bij elke schrijfactie (POST/PUT/DELETE) moet de frontend een antiforgery-token
+// meesturen in de header X-CSRF-TOKEN. De API controleert dat token samen met de antiforgery-cookie.
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+});
+builder.Services.AddControllers(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+
+// Op Azure komt het verkeer via een proxy binnen. Deze headers vertellen de API dat de bezoeker HTTPS gebruikte.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -55,6 +82,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseForwardedHeaders();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

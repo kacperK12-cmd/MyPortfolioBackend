@@ -127,4 +127,18 @@ public class AuthTests : IClassFixture<TestFactory>
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
     }
+
+    [Fact]
+    public async Task SchrijfactieZonderCsrfToken_Geeft400()
+    {
+        // Arrange: een client die geen CSRF-token meestuurt (zoals een aanval vanaf een andere website).
+        var client = _factory.CreateClientZonderCsrf();
+        var account = new AccountDto { Email = "editor@test.nl", Password = TestFactory.Wachtwoord };
+
+        // Act
+        var response = await client.PostAsJsonAsync("/api/auth/login", account);
+
+        // Assert: de API weigert het verzoek.
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
 }
