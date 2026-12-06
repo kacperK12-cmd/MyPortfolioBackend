@@ -166,3 +166,79 @@ npm run build
 - De Identity-cookie moet dan `SameSite=None` en `Secure` krijgen, en alles moet via HTTPS lopen.
 - Omdat de API cookie-authenticatie gebruikt, is CSRF een risico. Schrijfacties (POST, PUT, DELETE) moeten dan beschermd worden met antiforgery-tokens van ASP.NET Core.
 - `UseHttpsRedirection` en de cookie-instellingen moeten per omgeving worden nagelopen.
+
+---
+
+# Opdracht 6: van lokaal naar live
+
+Live: **https://ca-portfolio-web.purpleforest-80a6dee6.germanywestcentral.azurecontainerapps.io**
+
+## Lokaal starten met Docker Compose
+
+1. Kopieer `.env.example` naar `.env` en vul je eigen wachtwoorden in. `.env` staat in `.gitignore` en gaat nooit naar GitHub.
+2. Start de database en pas de migraties toe:
+   ```bash
+   docker compose up -d --wait db
+   dotnet ef database update --connection "Server=localhost,1434;Database=MyPortfolioDb;User Id=sa;Password=<DB_PASSWORD uit .env>;TrustServerCertificate=True;"
+   ```
+3. Start alles en open http://localhost:8080:
+   ```bash
+   docker compose up -d --build
+   docker compose ps
+   ```
+
+| Service | Wat | Bereikbaar via |
+|---------|-----|----------------|
+| `web` | Nginx met de React-build; stuurt `/api` door naar `API_URL` | http://localhost:8080 |
+| `api` | ASP.NET Core-API | alleen binnen Compose: `http://api:8080` |
+| `db`  | SQL Server met het benoemde volume `portfolio-data` | `127.0.0.1:1434` (alleen je eigen computer) |
+
+De gegevens staan in het volume `portfolio-data`. `docker compose down` laat het volume staan; `docker compose down -v` verwijdert het.
+
+## Configuratie
+
+| Instelling | Lokaal | Azure |
+|------------|--------|-------|
+| `ConnectionStrings__DefaultConnection` | `.env` via `compose.yaml` | secret `db-conn` van de Container App `ca-portfolio-api` |
+| `Seed__EditorEmail/Password`, `Seed__AdminEmail/Password` | `.env` | secrets `editor-pw` / `admin-pw` van `ca-portfolio-api` |
+| `API_URL` (Nginx) | `http://api:8080` | https-adres van `ca-portfolio-api` |
+| `DB_CONNECTION` (migraties in de workflow) | n.v.t. | GitHub-secret |
+| `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` | n.v.t. | GitHub-variables (geen wachtwoorden) |
+
+Er staan geen wachtwoorden in de repository.
+
+## Migraties
+
+- Lokaal: `dotnet ef database update` (zie hierboven).
+- Azure: de job `deploy` maakt een migratiebundle (`dotnet ef migrations bundle`), zet tijdelijk een firewallregel voor de runner, past de migraties toe op Azure SQL en haalt de regel weer weg.
+
+## Rollen
+
+Iedereen mag lezen. Een nieuw account krijgt de rol **Gast** (alleen lezen). Alleen **Editor** en **Admin** mogen aanmaken, wijzigen en verwijderen. De seeder maakt bij het opstarten de rollen en één Editor- en Admin-account aan met de gegevens uit de configuratie (lokaal `.env`, op Azure de secrets).
+
+## Publiceren
+
+Eenmalig ingericht in Azure (resource group `rg-portfolio`):
+
+| Onderdeel | Naam | Regio |
+|-----------|------|-------|
+| Container Registry | `acrportfoliokacper` | Germany West Central |
+| Azure SQL Database | `portfoliodb` op `sqlpkk-francecentral` | France Central |
+| Container Apps-omgeving | `cae-portfolio` | Germany West Central |
+| Container Apps | `ca-portfolio-web`, `ca-portfolio-api` | Germany West Central |
+| Managed identity (OIDC voor GitHub) | `id-github-deploy` | Germany West Central |
+
+Daarna gaat elke publicatie via **GitHub Actions** (`.github/workflows/ci-cd.yml`) bij een push naar `main`:
+
+1. **verify**: `dotnet test` en de React-productiebuild.
+2. **publish** (na verify): logt in bij Azure via OIDC (zonder wachtwoord), bouwt de images `portfolio-api` en `portfolio-web` met de commit als tag en zet ze in de registry.
+3. **deploy** (na publish): past de migraties toe en zet de nieuwe images in de twee Container Apps.
+
+Opnieuw publiceren = een commit op `main` pushen (of de workflow handmatig starten via *Run workflow*).
+
+## Beveiliging
+
+- HTTPS via Azure Container Apps.
+- Inlogcookie: `HttpOnly` en op Azure `Secure`.
+- CSRF: de frontend haalt een token op bij `GET /api/security/csrf` en stuurt het mee in de header `X-CSRF-TOKEN` bij elke POST, PUT en DELETE. Zonder geldig token geeft de API **400**.
+- De API controleert bij elke schrijfactie de aanmelding en de rol.
