@@ -1,187 +1,398 @@
-/* Opmaak van de portfolio. Alleen CSS, geen extra bibliotheken. */
+/* BASIS */
 :root {
-  --papier: #f6f7f9;
-  --wit: #ffffff;
-  --inkt: #172033;
-  --grijs: #5a6478;
-  --lijn: #dce0e7;
-  --kobalt: #2547c9;
-  --kobalt-zacht: #e8edfc;
-  --rood: #b3261e;
-  --rood-zacht: #fbeceb;
-
-  --serif: Charter, 'Iowan Old Style', 'Sitka Text', Georgia, serif;
-  --sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
-
-  color-scheme: light;
-  font: 17px/1.55 var(--sans);
-  color: var(--inkt);
-  background: var(--papier);
-  -webkit-font-smoothing: antialiased;
+  --navy: #101e35;
+  --navy-light: #1c3554;
+  --accent: #176078;
+  --text: #26364b;
+  --muted: #52647a;
+  --border: #dce5ef;
+  --shadow: 0 12px 36px rgba(16, 30, 53, 0.08);
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-/* Kop met naam, menu en aanmeldstatus */
-.kop {
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 5% 0%, rgba(103, 194, 218, 0.16), transparent 35%),
+    #f2f5f9;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 22px;
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* HEADER & NAVIGATIE */
+header.kop {
+  padding: 18px 30px;
+  background-color: var(--navy);
+  border-bottom: 1px solid #334761;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 2rem;
-  padding: 1.1rem max(1.5rem, calc((100% - 46rem) / 2 + 1.5rem));
-  background: var(--wit);
-  border-top: 4px solid var(--kobalt);
-  border-bottom: 1px solid var(--lijn);
+  gap: 14px;
 }
-.kop .merk {
-  font: 600 1.35rem/1 var(--serif);
-  color: var(--inkt);
+
+header.kop a.merk {
+  color: white;
+  font-weight: 800;
+  font-size: 1.15rem;
   text-decoration: none;
+  margin-right: 12px;
 }
-.kop nav, .account { display: flex; align-items: center; gap: 1.25rem; }
-.account { margin-left: auto; color: var(--grijs); font-size: 0.9rem; }
-.kop a { color: var(--grijs); text-decoration: none; }
-.kop a:hover { color: var(--inkt); }
-.kop nav a.active { color: var(--inkt); box-shadow: inset 0 -2px var(--kobalt); }
 
-/* Inhoud */
-main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
-h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 0 0 1.5rem; letter-spacing: -0.01em; }
-h2 { font-size: 1.5rem; margin: 0 0 1rem; }
-p { margin: 0 0 1rem; max-width: 65ch; }
-a { color: var(--kobalt); }
-
-/* Introductie op de startpagina: de naam als groot typografisch element */
-.intro { padding: 1rem 0 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--lijn); }
-.intro h1 {
-  font-size: clamp(3.25rem, 12vw, 6.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  margin: 0 0 1.75rem;
-  animation: opkomen 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.intro p { font-size: 1.2rem; line-height: 1.5; color: var(--grijs); max-width: 34rem; margin: 0; }
-.intro + section h1 { font-size: 1.75rem; margin-bottom: 1rem; }
-@keyframes opkomen {
-  from { opacity: 0; transform: translateY(0.35em); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .intro h1 { animation: none; } }
-
-/* Lijsten met projecten en blogposts */
-.lijst { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--lijn); }
-.lijst li {
+header.kop nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--lijn);
+  gap: 8px;
 }
-.lijst li > a {
-  font: 600 1.3rem/1.3 var(--serif);
-  color: var(--inkt);
+
+header.kop nav a,
+header.kop .account a {
+  padding: 9px 16px;
+  border-radius: 8px;
+  color: #dbe6f3;
   text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
-.lijst li > a:hover { color: var(--kobalt); text-decoration: underline; text-underline-offset: 4px; }
-.meta { color: var(--grijs); font-size: 0.95rem; }
-.samenvatting {
-  flex-basis: 100%;
-  order: 3;
-  margin: 0.15rem 0 0;
-  color: var(--grijs);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.acties { margin-left: auto; display: flex; gap: 0.5rem; }
 
-/* Detailpagina */
-article dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--lijn); }
-article dt { color: var(--grijs); }
-article dd { margin: 0; overflow-wrap: anywhere; }
-article time { color: var(--grijs); }
-
-/* Detailpagina's: grote titel, inleiding, GitHub-knop en leesbare tekst */
-.detail h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; margin: 1.5rem 0 1.25rem; }
-.detail .lead { font-size: 1.25rem; line-height: 1.5; color: var(--grijs); margin-bottom: 1.75rem; }
-.detail .datum { color: var(--grijs); margin: 1.5rem 0 0; }
-.detail .datum + h1 { margin-top: 0.5rem; }
-.leestekst {
-  font: 1.15rem/1.75 var(--serif);
-  max-width: 62ch;
-  white-space: pre-line;
-  margin-top: 2rem;
+header.kop nav a:hover,
+header.kop .account a:hover {
+  background-color: #223650;
+  color: white;
 }
-a.knop {
-  display: inline-block;
-  font: 500 0.95rem/1 var(--sans);
-  padding: 0.8rem 1.2rem;
-  border-radius: 6px;
-  background: var(--inkt);
-  color: var(--wit);
-  text-decoration: none;
-}
-a.knop:hover { background: var(--kobalt); }
 
-/* Knoppen */
-button {
-  font: 500 0.9rem/1 var(--sans);
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  border: 1px solid var(--lijn);
-  background: var(--wit);
-  color: var(--inkt);
+header.kop nav a.active,
+header.kop .account a.active {
+  background-color: #223b50;
+  color: #b9edf5;
+  border: 1px solid #456679;
+}
+
+header.kop .account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dbe6f3;
+  font-size: 0.9rem;
+}
+
+header.kop .account button {
+  padding: 8px 14px;
+  border: 1px solid #456679;
+  border-radius: 8px;
+  background-color: #223b50;
+  color: #b9edf5;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
-button:hover { border-color: var(--grijs); }
-button[type='submit'] { background: var(--kobalt); border-color: var(--kobalt); color: var(--wit); }
-button[type='submit']:hover { background: #1c3aa8; }
-button.gevaar { color: var(--rood); }
-button.gevaar:hover { border-color: var(--rood); background: var(--rood-zacht); }
-section > button { margin-bottom: 0.5rem; }
 
-/* Formulieren */
-form {
-  background: var(--wit);
-  border: 1px solid var(--lijn);
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin: 0 0 1.5rem;
-  max-width: 32rem;
-}
-form br { display: none; }
-form label { display: block; font-weight: 500; margin-bottom: 0.3rem; }
-form small { display: block; color: var(--grijs); margin-top: 0.35rem; }
-input, textarea {
+/* PAGINA */
+main {
   width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 24px;
+  flex: 1;
+}
+
+/* INTRODUCTIE */
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 48px;
+  overflow: hidden;
+  background: linear-gradient(125deg, #101e35 0%, #1c3554 65%, #20536a 100%);
+  border: 1px solid #304d68;
+  border-radius: 24px;
+  box-shadow: 0 22px 55px rgba(16, 30, 53, 0.18);
+}
+
+.intro img {
+  width: 210px;
+  height: 260px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 6px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+}
+
+.intro-text h1 {
+  margin: 0 0 14px;
+  color: white;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+}
+
+.functieomschrijving {
+  margin: 0 0 20px;
+  color: #b9edf5;
+  font-weight: 600;
+}
+
+.intro-text > p:not(.functieomschrijving) {
+  color: #dbe6f3;
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+/* KNOPPEN */
+.button,
+#contactformulier button,
+main form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background-color: var(--accent);
+  color: white;
   font: inherit;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--lijn);
-  border-radius: 6px;
-  background: var(--wit);
-  color: var(--inkt);
-}
-textarea { min-height: 6rem; resize: vertical; }
-form button + button { margin-left: 0.5rem; }
-
-/* Meldingen */
-[role='status'], [role='alert'] { padding: 0.75rem 1rem; border-radius: 6px; border-left: 4px solid; }
-[role='status'] { background: var(--kobalt-zacht); border-color: var(--kobalt); }
-[role='alert'] { background: var(--rood-zacht); border-color: var(--rood); color: var(--rood); }
-.kop [role], .account span { padding: 0; border: 0; background: none; }
-
-/* Zichtbare focus voor toetsenbordgebruikers */
-:focus-visible { outline: 3px solid var(--kobalt); outline-offset: 2px; }
-input:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: var(--kobalt); }
-
-@media (max-width: 600px) {
-  .account { margin-left: 0; width: 100%; }
-  .acties { margin-left: 0; width: 100%; }
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-/* Footer onderaan elke pagina */
-.voet { max-width: 46rem; margin: 0 auto 2rem; padding: 1.5rem 1.5rem 0; border-top: 1px solid #e2e5ea; }
+.button:hover,
+#contactformulier button:hover,
+main form button[type="submit"]:hover {
+  background-color: #10485b;
+  border-color: #10485b;
+  color: white;
+}
+
+.intro .button {
+  background-color: #b9edf5;
+  border-color: #b9edf5;
+  color: var(--navy);
+}
+
+.intro .button:hover {
+  background-color: white;
+  border-color: white;
+  color: var(--navy);
+}
+
+/* SECTIES (Vaardigheden, Weer, Contact, Projecten, Blogposts) */
+.vaardigheden,
+.weer,
+.contact,
+main > section:not(.intro):not(.vaardigheden):not(.weer):not(.contact) {
+  margin-top: 28px;
+  padding: 32px;
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.vaardigheden h2::before,
+.weer h2::before,
+.contact h2::before,
+main > section:not(.intro):not(.vaardigheden):not(.weer):not(.contact) h1::before,
+main > section:not(.intro):not(.vaardigheden):not(.weer):not(.contact) h2::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  margin-right: 10px;
+  vertical-align: -3px;
+  border-radius: 4px;
+  background-color: var(--accent);
+}
+
+/* WEER */
+#weer-resultaat {
+  padding: 18px 22px;
+  border: 1px solid #d7e9ef;
+  border-radius: 10px;
+  background-color: #eff7fa;
+  color: #215569;
+  font-weight: 600;
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.tags span {
+  padding: 8px 16px;
+  border: 1px solid #d5e7ee;
+  border-radius: 7px;
+  background-color: #edf6f9;
+  color: #215569;
+  font-weight: 600;
+}
+
+/* PROJECTEN & BLOGPOSTS LIJST */
+ul.lijst {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+ul.lijst li {
+  padding: 24px;
+  background-color: #fbfcfe;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+ul.lijst li a {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.meta {
+  color: #647287;
+  font-size: 0.85rem;
+}
+
+/* FORMULIEREN (Contact + Login/Registreren/Beheer) */
+#contactformulier,
+main form {
+  max-width: 680px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+#contactformulier label,
+main form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--navy);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+#contactformulier input,
+#contactformulier textarea,
+main form input,
+main form textarea,
+main form select {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  border: 2px solid #a6b6c8;
+  border-radius: 9px;
+  background-color: #fbfcfe;
+  color: var(--text);
+  font: inherit;
+}
+
+#contactformulier textarea,
+main form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+#contactformulier input:focus,
+#contactformulier textarea:focus,
+main form input:focus,
+main form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: white;
+}
+
+#naam-fout,
+#email-fout,
+#bericht-fout {
+  min-height: 1.2em;
+  margin: -8px 0 14px;
+  color: #b00020;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#formulier-status {
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+
+/* FOOTER */
+footer.voet {
+  margin-top: 32px;
+  padding: 24px 20px;
+  background-color: var(--navy);
+  color: #dbe6f3;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+footer.voet p {
+  margin: 0;
+  color: #dbe6f3;
+}
+
+@media (max-width: 768px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+  }
+
+  .intro img {
+    width: 150px;
+    height: 190px;
+  }
+
+  ul.lijst {
+    grid-template-columns: 1fr;
+  }
+}
