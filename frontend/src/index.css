@@ -396,3 +396,56 @@ footer.voet p {
     grid-template-columns: 1fr;
   }
 }
+/* BEHEERKNOPPEN (Editor/Admin) */
+main section > button,
+.acties button,
+main form button[type="button"] {
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background-color: white;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+main section > button {
+  margin-bottom: 16px;
+  background-color: var(--accent);
+  color: white;
+}
+
+.acties {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.acties button.gevaar {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+main section > button:focus-visible,
+.acties button:focus-visible,
+#project-filter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#project-filter {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
