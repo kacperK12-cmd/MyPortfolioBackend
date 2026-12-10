@@ -469,3 +469,9 @@ main section > button:focus-visible,
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Witregels in blogteksten tonen als alinea's */
+.leestekst,
+.samenvatting {
+  white-space: pre-line;
+}
