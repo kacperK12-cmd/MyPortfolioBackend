@@ -452,7 +452,7 @@ main section > button:focus-visible,
 
 /* Toon/verberg-knop bij blogposts (uit opdracht 2) */
 .toon-knop {
-  display: block;
+  align-self: flex-start;
   margin: 8px 0;
   padding: 6px 14px;
   border: 1px solid var(--border);

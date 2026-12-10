@@ -61,9 +61,21 @@ public static class DbSeeder
             new[]
             {
                 new Blogpost { Titel = "Mijn eerste ervaringen met HTML", Publicatiedatum = new DateTime(2026, 9, 7),
-                    Inhoud = "Tijdens het maken van mijn portfolio heb ik geleerd hoe ik een webpagina opbouw met semantische HTML." },
+                    Inhoud = "Mijn eerste opdracht voor WPFW was een eigen portfoliosite bouwen. Ik had wel eens een beetje HTML gezien, maar nog nooit zelf een hele site opgezet.\n\n"
+                        + "Het eerste wat ik leerde, is dat HTML niet alleen over hoe iets eruitziet gaat, maar over wat iets is. Een kopje is een h1 of h2, de navigatie staat in een nav, en de inhoud in main en article. Zo snapt een schermlezer of zoekmachine ook hoe je pagina in elkaar zit.\n\n"
+                        + "Ik maakte drie pagina's: een startpagina met wie ik ben, een pagina met projecten en een blog. Ik zette de taal van de pagina op Nederlands en gaf mijn foto een goede alt-tekst. Dat lijken kleine dingen, maar ze maken je site voor meer mensen bruikbaar.\n\n"
+                        + "Ik gebruikte vanaf het begin Git, zodat ik elke stap kon terugzien. Dat bleek later heel handig." },
                 new Blogpost { Titel = "Werken met CSS", Publicatiedatum = new DateTime(2026, 9, 7),
-                    Inhoud = "Ik heb geleerd hoe ik met CSS de vormgeving en responsive layout van mijn website kan aanpassen." },
+                    Inhoud = "Toen de HTML stond, zag mijn site er nog heel kaal uit. Met CSS ging ik hem vormgeven.\n\n"
+                        + "Ik koos een rustige kleur, een duidelijk lettertype en genoeg ruimte tussen de onderdelen. Mijn projecten zette ik in kaarten naast elkaar met flexbox en grid. Het lastigste was zorgen dat alles er ook op een telefoon goed uitziet. Met media queries verandert de indeling op een smal scherm, zodat de kaarten onder elkaar komen te staan.\n\n"
+                        + "Ik lette ook op contrast en focusranden. Als je met het toetsenbord door de site gaat, moet je kunnen zien waar je bent.\n\n"
+                        + "Ik heb gemerkt dat kleine aanpassingen, zoals wat meer witruimte, een site veel rustiger maken." },
+                new Blogpost { Titel = "Mijn site komt tot leven met JavaScript", Publicatiedatum = new DateTime(2026, 9, 28),
+                    Inhoud = "In opdracht 2 voegde ik JavaScript toe. Mijn site was tot dan toe alleen iets om naar te kijken. Nu kon je er ook iets mee doen.\n\n"
+                        + "Op de projectenpagina maakte ik een filter. Je kiest een categorie en je ziet alleen de projecten die daarbij horen. De projecten staan in een lijst in JavaScript en worden met createElement op de pagina gezet.\n\n"
+                        + "Op de startpagina haal ik met fetch het weer in Den Haag op bij Open-Meteo. Ik leerde dat zo'n verzoek ook mis kan gaan. Daarom vang ik fouten op en laat ik dan een nette melding zien in plaats van niets.\n\n"
+                        + "Verder kreeg mijn contactformulier een controle. Vul je iets niet of verkeerd in, dan zie je direct onder het veld wat er mis is. Op mijn blog kun je een bericht tonen en verbergen met een knop.\n\n"
+                        + "Na feedback heb ik de foutmeldingen duidelijker gemaakt en meer ruimte rond het filter gegeven. Het voelde goed dat mijn site daar echt beter van werd." },
             });
 
         // Opdracht 3 tot en met 6: deze repository (MyPortfolioBackend).
