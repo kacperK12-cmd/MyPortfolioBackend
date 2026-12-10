@@ -6,6 +6,7 @@ import BlogpostForm from '../components/BlogpostForm.jsx'
 
 export default function BlogpostsPage() {
   const { canEdit } = useAuth()
+  const [open, setOpen] = useState([]) // ids van uitgeklapte berichten (knop uit opdracht 2)
   const [blogposts, setBlogposts] = useState([])
   const [status, setStatus] = useState('loading') // loading | success | empty | error
   const [error, setError] = useState('')
@@ -70,11 +71,24 @@ export default function BlogpostsPage() {
       {status === 'empty' && <p>Er zijn nog geen blogposts.</p>}
       {status === 'success' && (
         <ul className="lijst">
-          {blogposts.map(b => (
+          {[...blogposts].sort((a, b) => new Date(b.publicatiedatum) - new Date(a.publicatiedatum)).map(b => (
             <li key={b.id}>
               <Link to={`/blogposts/${b.id}`}>{b.titel}</Link>
               <span className="meta">{new Date(b.publicatiedatum).toLocaleDateString('nl-NL')}</span>
-              {b.inhoud && <p className="samenvatting">{b.inhoud}</p>}
+              {b.inhoud && (
+                <>
+                  <button
+                    type="button"
+                    className="toon-knop"
+                    aria-expanded={open.includes(b.id)}
+                    aria-controls={`bericht-${b.id}`}
+                    onClick={() => setOpen(o => (o.includes(b.id) ? o.filter(id => id !== b.id) : [...o, b.id]))}
+                  >
+                    {open.includes(b.id) ? 'Verberg bericht' : 'Toon bericht'}
+                  </button>
+                  <p id={`bericht-${b.id}`} className="samenvatting" hidden={!open.includes(b.id)}>{b.inhoud}</p>
+                </>
+              )}
               {canEdit && (
                 <span className="acties">
                   <button type="button" onClick={() => setEditing(b)}>Wijzigen</button>

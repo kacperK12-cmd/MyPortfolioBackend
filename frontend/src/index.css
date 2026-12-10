@@ -449,3 +449,23 @@ main section > button:focus-visible,
   gap: 10px;
   margin-bottom: 20px;
 }
+
+/* Toon/verberg-knop bij blogposts (uit opdracht 2) */
+.toon-knop {
+  display: block;
+  margin: 8px 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toon-knop:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
