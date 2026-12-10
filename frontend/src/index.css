@@ -396,7 +396,6 @@ footer.voet p {
     grid-template-columns: 1fr;
   }
 }
-/* BEHEERKNOPPEN (Editor/Admin) */
 main section > button,
 .acties button,
 main form button[type="button"] {
@@ -450,7 +449,6 @@ main section > button:focus-visible,
   margin-bottom: 20px;
 }
 
-/* Toon/verberg-knop bij blogposts (uit opdracht 2) */
 .toon-knop {
   align-self: flex-start;
   margin: 8px 0;
@@ -470,7 +468,6 @@ main section > button:focus-visible,
   outline-offset: 2px;
 }
 
-/* Witregels in blogteksten tonen als alinea's */
 .leestekst,
 .samenvatting {
   white-space: pre-line;

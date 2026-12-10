@@ -6,7 +6,7 @@ import BlogpostForm from '../components/BlogpostForm.jsx'
 
 export default function BlogpostsPage() {
   const { canEdit } = useAuth()
-  const [open, setOpen] = useState([]) // ids van uitgeklapte berichten (knop uit opdracht 2)
+  const [open, setOpen] = useState([])
   const [blogposts, setBlogposts] = useState([])
   const [status, setStatus] = useState('loading') // loading | success | empty | error
   const [error, setError] = useState('')

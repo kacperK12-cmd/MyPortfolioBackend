@@ -4,8 +4,7 @@ using MyPortfolioBackend.Entities;
 
 namespace MyPortfolioBackend.Data;
 
-// Maakt de rollen, een Editor- en Admin-gebruiker en de startinhoud aan (lokaal en op Azure).
-// De startinhoud zijn de projecten en blogposts uit opdracht 1 en 2 (portfolio-website).
+// Maakt de rollen en een Editor- en Admin-gebruiker aan (lokaal en op Azure).
 // E-mail en wachtwoord komen uit user-secrets/.env of Azure-secrets, dus er staan geen wachtwoorden in de repository.
 public static class DbSeeder
 {
@@ -30,15 +29,11 @@ public static class DbSeeder
         await VoegStartinhoudToeAsync(db);
     }
 
-    // Zet per opdracht de projecten en blogposts in de database.
-    // Een groep wordt alleen toegevoegd als geen enkel item ervan er al staat:
-    // zo komen er geen dubbele en komt een verwijderd item niet steeds terug.
     private static async Task VoegStartinhoudToeAsync(ApplicationDbContext db)
     {
         const string websiteRepo = "https://github.com/kacperK12-cmd/portfolio-website";
         const string backendRepo = "https://github.com/kacperK12-cmd/MyPortfolioBackend";
 
-        // Opdracht 1 en 2: de HTML/CSS/JavaScript-site (portfolio-website).
         await VoegGroepToeAsync(db,
             new[]
             {
@@ -72,8 +67,6 @@ public static class DbSeeder
                         + "Ik heb gemerkt dat kleine aanpassingen, zoals wat meer witruimte, een site veel rustiger maken." },
             });
 
-        // Blogpost over opdracht 2, later toegevoegd: een eigen groep, zodat hij ook verschijnt
-        // als de andere blogposts van opdracht 1 en 2 al in de database staan.
         await VoegGroepToeAsync(db,
             Array.Empty<Project>(),
             new[]
@@ -86,7 +79,6 @@ public static class DbSeeder
                         + "Na feedback heb ik de foutmeldingen duidelijker gemaakt en meer ruimte rond het filter gegeven. Het voelde goed dat mijn site daar echt beter van werd." },
             });
 
-        // Opdracht 3 tot en met 6: deze repository (MyPortfolioBackend).
         await VoegGroepToeAsync(db,
             new[]
             {

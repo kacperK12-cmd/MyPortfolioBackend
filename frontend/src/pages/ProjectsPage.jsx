@@ -11,7 +11,7 @@ export default function ProjectsPage() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [editing, setEditing] = useState(null) // null = geen formulier, {} = nieuw, project = wijzigen
-  const [filter, setFilter] = useState('alle') // categoriefilter uit opdracht 2
+  const [filter, setFilter] = useState('alle')
 
   async function load(signal) {
     try {
