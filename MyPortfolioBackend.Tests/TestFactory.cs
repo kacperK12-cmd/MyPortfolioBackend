@@ -12,8 +12,6 @@ using MyPortfolioBackend.Dtos;
 
 namespace MyPortfolioBackend.Tests;
 
-// Start de echte API, maar met een aparte SQLite-database in het geheugen.
-// Zo raken de tests de gewone database nooit.
 public class TestFactory : WebApplicationFactory<Program>
 {
     public const string Wachtwoord = "Test123!";
@@ -35,7 +33,6 @@ public class TestFactory : WebApplicationFactory<Program>
         using var scope = host.Services.CreateScope();
         scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.EnsureCreated();
 
-        // Testgebruikers met de rol Editor en Admin.
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
         MaakGebruiker(userManager, "editor@test.nl", "Editor");
         MaakGebruiker(userManager, "admin@test.nl", "Admin");
@@ -50,10 +47,9 @@ public class TestFactory : WebApplicationFactory<Program>
         userManager.AddToRoleAsync(user, rol).Wait();
     }
 
-    // Directe toegang tot de testdatabase (voor Arrange en Assert).
     public ApplicationDbContext MaakDb()
     {
-        _ = Services; // zorgt dat de API en de testdatabase gestart zijn
+        _ = Services;
 
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseSqlite(_connection)
@@ -61,16 +57,12 @@ public class TestFactory : WebApplicationFactory<Program>
         return new ApplicationDbContext(options);
     }
 
-    // Client die cookies bewaart en bij elke schrijfactie eerst een CSRF-token ophaalt,
-    // net als de React-frontend. Zo blijven de bestaande tests werken met de CSRF-controle aan.
     public new HttpClient CreateClient() =>
         CreateDefaultClient(new CsrfHandler(), new CookieContainerHandler());
 
-    // Client zonder CSRF-token, om te testen dat de API zo'n verzoek weigert.
     public HttpClient CreateClientZonderCsrf() =>
         CreateDefaultClient(new CookieContainerHandler());
 
-    // Client die is ingelogd als de gegeven gebruiker (cookie wordt bewaard).
     public async Task<HttpClient> LoginAlsAsync(string email)
     {
         var client = CreateClient();
@@ -78,7 +70,6 @@ public class TestFactory : WebApplicationFactory<Program>
         return client;
     }
 
-    // Registreert een nieuwe gebruiker (rol Gast) en logt in.
     public async Task<HttpClient> LoginAlsGastAsync()
     {
         var email = $"gast{Guid.NewGuid():N}@test.nl";
@@ -89,8 +80,6 @@ public class TestFactory : WebApplicationFactory<Program>
     }
 }
 
-// Haalt voor POST, PUT en DELETE eerst een token op bij /api/security/csrf
-// en zet dat in de header X-CSRF-TOKEN.
 public class CsrfHandler : DelegatingHandler
 {
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

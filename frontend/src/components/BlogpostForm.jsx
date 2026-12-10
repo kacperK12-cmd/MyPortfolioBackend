@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-// Formulier om een blogpost toe te voegen of te wijzigen.
-// Props: blogpost (leeg object = nieuw), onSave (opslaan), onCancel (annuleren).
 export default function BlogpostForm({ blogpost, onSave, onCancel }) {
   const [titel, setTitel] = useState(blogpost.titel ?? '')
   const [inhoud, setInhoud] = useState(blogpost.inhoud ?? '')
@@ -10,7 +8,6 @@ export default function BlogpostForm({ blogpost, onSave, onCancel }) {
 
   async function submit(e) {
     e.preventDefault()
-    // React controleert de invoer eerst; de API valideert daarna zelf ook.
     if (titel.trim().length < 2) return setFout('Titel moet minimaal 2 tekens hebben.')
     if (!publicatiedatum) return setFout('Kies een publicatiedatum.')
     setFout('')

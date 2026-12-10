@@ -14,7 +14,6 @@ public class ProjectService
         _context = context;
     }
 
-    // Alle projecten ophalen.
     public async Task<List<ProjectDto>> GetAllAsync()
     {
         var projects = await _context.Projects
@@ -24,7 +23,6 @@ public class ProjectService
         return projects.Select(ToDto).ToList();
     }
 
-    // Eén project ophalen. Null betekent: niet gevonden.
     public async Task<ProjectDto?> GetByIdAsync(int id)
     {
         var project = await _context.Projects
@@ -34,7 +32,6 @@ public class ProjectService
         return project is null ? null : ToDto(project);
     }
 
-    // Een project aanmaken. De database genereert het Id.
     public async Task<ProjectDto> CreateAsync(CreateProjectDto dto)
     {
         var project = new Project
@@ -52,7 +49,6 @@ public class ProjectService
         return ToDto(project);
     }
 
-    // Een project wijzigen. Null betekent: niet gevonden.
     public async Task<ProjectDto?> UpdateAsync(int id, CreateProjectDto dto)
     {
         var project = await _context.Projects.FindAsync(id);
@@ -73,7 +69,6 @@ public class ProjectService
         return ToDto(project);
     }
 
-    // Een project verwijderen. False betekent: niet gevonden.
     public async Task<bool> DeleteAsync(int id)
     {
         var project = await _context.Projects.FindAsync(id);
@@ -89,7 +84,6 @@ public class ProjectService
         return true;
     }
 
-    // Zet een database-entiteit om naar een DTO voor de API.
     private static ProjectDto ToDto(Project project)
     {
         return new ProjectDto

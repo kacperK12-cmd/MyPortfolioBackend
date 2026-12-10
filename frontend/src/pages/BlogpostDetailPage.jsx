@@ -5,11 +5,10 @@ import { getBlogpost } from '../api/blogposts.js'
 export default function BlogpostDetailPage() {
   const { id } = useParams()
   const [blogpost, setBlogpost] = useState(null)
-  const [status, setStatus] = useState('loading') // loading | success | notfound | error
+  const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
 
   useEffect(() => {
-    // Bij een ander id breekt React het oude verzoek af, zodat altijd de gekozen blogpost verschijnt.
     const controller = new AbortController()
     setStatus('loading')
     getBlogpost(id, controller.signal)

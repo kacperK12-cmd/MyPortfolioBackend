@@ -8,10 +8,10 @@ export default function BlogpostsPage() {
   const { canEdit } = useAuth()
   const [open, setOpen] = useState([])
   const [blogposts, setBlogposts] = useState([])
-  const [status, setStatus] = useState('loading') // loading | success | empty | error
+  const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const [editing, setEditing] = useState(null) // null = geen formulier, {} = nieuw, blogpost = wijzigen
+  const [editing, setEditing] = useState(null)
 
   async function load(signal) {
     try {
@@ -31,7 +31,6 @@ export default function BlogpostsPage() {
     return () => controller.abort()
   }, [])
 
-  // POST (nieuw) of PUT (wijzigen), daarna de lijst opnieuw ophalen.
   async function save(blogpost) {
     setError(''); setMessage('')
     try {
@@ -45,7 +44,6 @@ export default function BlogpostsPage() {
     }
   }
 
-  // DELETE na bevestiging.
   async function remove(blogpost) {
     if (!window.confirm(`Blogpost '${blogpost.titel}' verwijderen?`)) return
     setError(''); setMessage('')

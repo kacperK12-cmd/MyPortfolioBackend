@@ -1,4 +1,3 @@
-/* BASIS */
 :root {
   --navy: #101e35;
   --navy-light: #1c3554;
@@ -55,7 +54,6 @@ a {
   text-underline-offset: 4px;
 }
 
-/* HEADER & NAVIGATIE */
 header.kop {
   padding: 18px 30px;
   background-color: var(--navy);
@@ -123,7 +121,6 @@ header.kop .account button {
   cursor: pointer;
 }
 
-/* PAGINA */
 main {
   width: 100%;
   max-width: 1180px;
@@ -132,7 +129,6 @@ main {
   flex: 1;
 }
 
-/* INTRODUCTIE */
 .intro {
   position: relative;
   isolation: isolate;
@@ -175,7 +171,6 @@ main {
   margin-bottom: 24px;
 }
 
-/* KNOPPEN */
 .button,
 #contactformulier button,
 main form button[type="submit"] {
@@ -214,7 +209,6 @@ main form button[type="submit"]:hover {
   color: var(--navy);
 }
 
-/* SECTIES (Vaardigheden, Weer, Contact, Projecten, Blogposts) */
 .vaardigheden,
 .weer,
 .contact,
@@ -242,7 +236,6 @@ main > section:not(.intro):not(.vaardigheden):not(.weer):not(.contact) h2::befor
   background-color: var(--accent);
 }
 
-/* WEER */
 #weer-resultaat {
   padding: 18px 22px;
   border: 1px solid #d7e9ef;
@@ -252,7 +245,6 @@ main > section:not(.intro):not(.vaardigheden):not(.weer):not(.contact) h2::befor
   font-weight: 600;
 }
 
-/* TAGS */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -269,7 +261,6 @@ main > section:not(.intro):not(.vaardigheden):not(.weer):not(.contact) h2::befor
   font-weight: 600;
 }
 
-/* PROJECTEN & BLOGPOSTS LIJST */
 ul.lijst {
   list-style: none;
   padding: 0;
@@ -301,7 +292,6 @@ ul.lijst li a {
   font-size: 0.85rem;
 }
 
-/* FORMULIEREN (Contact + Login/Registreren/Beheer) */
 #contactformulier,
 main form {
   max-width: 680px;
@@ -365,7 +355,6 @@ main form textarea:focus {
   font-weight: 600;
 }
 
-/* FOOTER */
 footer.voet {
   margin-top: 32px;
   padding: 24px 20px;

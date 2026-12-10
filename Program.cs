@@ -18,8 +18,6 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    // HttpOnly: JavaScript kan de inlogcookie niet uitlezen.
-    // Secure: op Azure (Production) gaat de cookie alleen over HTTPS mee. Lokaal draait alles op http.
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = builder.Environment.IsProduction()
         ? CookieSecurePolicy.Always
@@ -38,15 +36,12 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
-// Policy: alleen Editor en Admin mogen schrijven.
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy(Policies.CanEdit, policy => policy.RequireRole("Editor", "Admin"));
 
 builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<BlogpostService>();
 
-// CSRF-bescherming: bij elke schrijfactie (POST/PUT/DELETE) moet de frontend een antiforgery-token
-// meesturen in de header X-CSRF-TOKEN. De API controleert dat token samen met de antiforgery-cookie.
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
@@ -56,7 +51,6 @@ builder.Services.AddAntiforgery(options =>
 builder.Services.AddControllers(options =>
     options.Filters.Add<CsrfFilter>());
 
-// Op Azure komt het verkeer via een proxy binnen. Deze headers vertellen de API dat de bezoeker HTTPS gebruikte.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
@@ -70,8 +64,6 @@ var app = builder.Build();
 
 if (!app.Environment.IsEnvironment("Testing"))
 {
-    // Rollen en Editor/Admin-gebruikers aanmaken.
-    // Lokaal komen e-mail en wachtwoord uit user-secrets of .env, op Azure uit de secrets van de Container App.
     await DbSeeder.SeedAsync(app.Services, app.Configuration);
 }
 

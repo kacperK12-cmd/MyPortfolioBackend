@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace MyPortfolioBackend.Controllers;
 
-// Geeft de frontend een CSRF-token. De frontend stuurt dit token mee in de header X-CSRF-TOKEN
-// bij elke schrijfactie. Tegelijk zet de API de bijbehorende antiforgery-cookie.
 [ApiController]
 [Route("api/security")]
 public class SecurityController : ControllerBase

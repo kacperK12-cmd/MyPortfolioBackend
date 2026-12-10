@@ -4,10 +4,6 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace MyPortfolioBackend.Authorization;
 
-// Controllerfilter voor CSRF-bescherming (zoals in MovieLab).
-// Bij elke schrijfactie (POST, PUT, DELETE) moet het antiforgery-token in de header X-CSRF-TOKEN
-// passen bij de antiforgery-cookie. Klopt dat niet, dan geeft de API 400.
-// Lezen (GET) blijft zonder token mogelijk.
 public class CsrfFilter : IAsyncAuthorizationFilter
 {
     private readonly IAntiforgery _antiforgery;

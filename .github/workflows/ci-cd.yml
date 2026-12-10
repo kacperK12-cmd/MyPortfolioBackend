@@ -1,7 +1,3 @@
-# Workflow voor opdracht 6, opgebouwd zoals in les 11/12.
-# verify: backendtests + React-build (bij elke push en pull request).
-# publish: twee images bouwen en naar Azure Container Registry sturen (alleen vanaf main, na verify).
-# deploy: migraties toepassen op Azure SQL en de twee Container Apps bijwerken (na publish).
 name: CI/CD
 
 on:
@@ -42,7 +38,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      id-token: write   # nodig voor inloggen bij Azure zonder wachtwoord (OIDC)
+      id-token: write
       contents: read
     steps:
       - uses: actions/checkout@v7

@@ -4,8 +4,6 @@ using MyPortfolioBackend.Entities;
 
 namespace MyPortfolioBackend.Data;
 
-// Maakt de rollen en een Editor- en Admin-gebruiker aan (lokaal en op Azure).
-// E-mail en wachtwoord komen uit user-secrets/.env of Azure-secrets, dus er staan geen wachtwoorden in de repository.
 public static class DbSeeder
 {
     public static async Task SeedAsync(IServiceProvider services, IConfiguration config)
@@ -128,7 +126,6 @@ public static class DbSeeder
     private static async Task MaakGebruikerAsync(
         UserManager<IdentityUser> userManager, string? email, string? wachtwoord, string rol)
     {
-        // Geen gegevens in user-secrets? Dan slaan we deze gebruiker over.
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(wachtwoord))
         {
             return;
@@ -148,7 +145,6 @@ public static class DbSeeder
         }
         else if (!await userManager.CheckPasswordAsync(user, wachtwoord))
         {
-            // Bestaande gebruiker met een ander wachtwoord: lokaal gelijkzetten aan user-secrets.
             await userManager.RemovePasswordAsync(user);
             var result = await userManager.AddPasswordAsync(user, wachtwoord);
             if (!result.Succeeded)

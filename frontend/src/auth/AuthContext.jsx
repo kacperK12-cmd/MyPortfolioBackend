@@ -3,12 +3,10 @@ import * as authApi from '../api/auth.js'
 
 const AuthContext = createContext(null)
 
-// Bewaart wie er is ingelogd, zodat elke pagina dat kan gebruiken.
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null) // { email, rollen } of null
+  const [user, setUser] = useState(null)
   const [laden, setLaden] = useState(true)
 
-  // Vraag de API wie er is ingelogd. Geen geldige cookie geeft 401, dan is er niemand ingelogd.
   async function refreshUser() {
     try {
       setUser(await authApi.getMe())
@@ -19,7 +17,6 @@ export function AuthProvider({ children }) {
     }
   }
 
-  // Bij het laden of herladen van de pagina: aanmeldstatus ophalen.
   useEffect(() => {
     refreshUser()
   }, [])
@@ -34,7 +31,6 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
-  // Alleen Editor en Admin zien de beheerknoppen. De API controleert dit zelf ook.
   const canEdit = user?.rollen?.some(r => r === 'Editor' || r === 'Admin') ?? false
 
   return (

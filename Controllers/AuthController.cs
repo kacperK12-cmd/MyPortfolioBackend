@@ -44,7 +44,6 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login(AccountDto dto)
     {
-        // Gebruiker opzoeken op e-mailadres en dan inloggen (zet de authenticatiecookie).
         var user = await _userManager.FindByEmailAsync(dto.Email);
         if (user is null)
         {
@@ -61,7 +60,6 @@ public class AuthController : ControllerBase
         return Ok();
     }
 
-    // Uitloggen: Identity verwijdert de authenticatiecookie.
     [HttpPost("logout")]
     public async Task<IActionResult> Logout()
     {
@@ -69,7 +67,6 @@ public class AuthController : ControllerBase
         return NoContent();
     }
 
-    // Laat zien wie er is ingelogd en met welke rollen (handig voor de latere React-app).
     [HttpGet("me")]
     [Authorize]
     public IActionResult Me()

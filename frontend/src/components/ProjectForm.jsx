@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-// Formulier om een project toe te voegen of te wijzigen.
-// Props: project (leeg object = nieuw), onSave (opslaan), onCancel (annuleren).
 export default function ProjectForm({ project, onSave, onCancel }) {
   const [titel, setTitel] = useState(project.titel ?? '')
   const [beschrijving, setBeschrijving] = useState(project.beschrijving ?? '')
@@ -12,7 +10,6 @@ export default function ProjectForm({ project, onSave, onCancel }) {
 
   async function submit(e) {
     e.preventDefault()
-    // React controleert de invoer eerst; de API valideert daarna zelf ook.
     if (titel.trim().length < 2) return setFout('Titel moet minimaal 2 tekens hebben.')
     if (!datum) return setFout('Kies een datum.')
     setFout('')

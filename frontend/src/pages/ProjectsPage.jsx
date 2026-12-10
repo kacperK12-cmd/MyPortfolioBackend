@@ -7,10 +7,10 @@ import ProjectForm from '../components/ProjectForm.jsx'
 export default function ProjectsPage() {
   const { canEdit } = useAuth()
   const [projects, setProjects] = useState([])
-  const [status, setStatus] = useState('loading') // loading | success | empty | error
+  const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const [editing, setEditing] = useState(null) // null = geen formulier, {} = nieuw, project = wijzigen
+  const [editing, setEditing] = useState(null)
   const [filter, setFilter] = useState('alle')
 
   async function load(signal) {
@@ -31,7 +31,6 @@ export default function ProjectsPage() {
     return () => controller.abort()
   }, [])
 
-  // POST (nieuw) of PUT (wijzigen), daarna de lijst opnieuw ophalen.
   async function save(project) {
     setError(''); setMessage('')
     try {
@@ -45,7 +44,6 @@ export default function ProjectsPage() {
     }
   }
 
-  // DELETE na bevestiging.
   async function remove(project) {
     if (!window.confirm(`Project '${project.titel}' verwijderen?`)) return
     setError(''); setMessage('')

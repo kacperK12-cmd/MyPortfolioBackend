@@ -5,11 +5,10 @@ import { getProject } from '../api/projects.js'
 export default function ProjectDetailPage() {
   const { id } = useParams()
   const [project, setProject] = useState(null)
-  const [status, setStatus] = useState('loading') // loading | success | notfound | error
+  const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
 
   useEffect(() => {
-    // Bij een ander id breekt React het oude verzoek af, zodat altijd het gekozen project verschijnt.
     const controller = new AbortController()
     setStatus('loading')
     getProject(id, controller.signal)
