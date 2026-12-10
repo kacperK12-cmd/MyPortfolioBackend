@@ -70,6 +70,14 @@ public static class DbSeeder
                         + "Ik koos een rustige kleur, een duidelijk lettertype en genoeg ruimte tussen de onderdelen. Mijn projecten zette ik in kaarten naast elkaar met flexbox en grid. Het lastigste was zorgen dat alles er ook op een telefoon goed uitziet. Met media queries verandert de indeling op een smal scherm, zodat de kaarten onder elkaar komen te staan.\n\n"
                         + "Ik lette ook op contrast en focusranden. Als je met het toetsenbord door de site gaat, moet je kunnen zien waar je bent.\n\n"
                         + "Ik heb gemerkt dat kleine aanpassingen, zoals wat meer witruimte, een site veel rustiger maken." },
+            });
+
+        // Blogpost over opdracht 2, later toegevoegd: een eigen groep, zodat hij ook verschijnt
+        // als de andere blogposts van opdracht 1 en 2 al in de database staan.
+        await VoegGroepToeAsync(db,
+            Array.Empty<Project>(),
+            new[]
+            {
                 new Blogpost { Titel = "Mijn site komt tot leven met JavaScript", Publicatiedatum = new DateTime(2026, 9, 28),
                     Inhoud = "In opdracht 2 voegde ik JavaScript toe. Mijn site was tot dan toe alleen iets om naar te kijken. Nu kon je er ook iets mee doen.\n\n"
                         + "Op de projectenpagina maakte ik een filter. Je kiest een categorie en je ziet alleen de projecten die daarbij horen. De projecten staan in een lijst in JavaScript en worden met createElement op de pagina gezet.\n\n"
