@@ -47,6 +47,16 @@ public class TestFactory : WebApplicationFactory<Program>
         userManager.AddToRoleAsync(user, rol).Wait();
     }
 
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+
+        if (disposing)
+        {
+            _connection.Dispose();
+        }
+    }
+
     public ApplicationDbContext MaakDb()
     {
         _ = Services;

@@ -5,14 +5,11 @@ using MyPortfolioBackend.Entities;
 
 namespace MyPortfolioBackend.Tests;
 
-public class ProjectsTests : IClassFixture<TestFactory>
+public class ProjectsTests : IDisposable
 {
-    private readonly TestFactory _factory;
+    private readonly TestFactory _factory = new();
 
-    public ProjectsTests(TestFactory factory)
-    {
-        _factory = factory;
-    }
+    public void Dispose() => _factory.Dispose();
 
     private Project VoegProjectToe()
     {

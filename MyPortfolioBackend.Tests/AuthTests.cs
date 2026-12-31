@@ -4,14 +4,11 @@ using MyPortfolioBackend.Dtos;
 
 namespace MyPortfolioBackend.Tests;
 
-public class AuthTests : IClassFixture<TestFactory>
+public class AuthTests : IDisposable
 {
-    private readonly TestFactory _factory;
+    private readonly TestFactory _factory = new();
 
-    public AuthTests(TestFactory factory)
-    {
-        _factory = factory;
-    }
+    public void Dispose() => _factory.Dispose();
 
     [Fact]
     public async Task Register_NieuweGebruiker_Geeft200EnRolGast()
